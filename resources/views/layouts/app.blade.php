@@ -23,7 +23,7 @@
         <div id="wedplan-sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 z-40 hidden bg-black/40 lg:hidden no-print"></div>
 
         <!-- Sidebar -->
-        <aside id="wedplan-sidebar" class="fixed inset-y-0 left-0 z-50 flex w-72 -translate-x-full flex-col bg-[#43141F] text-[#FAF7F2] transition-transform duration-200 lg:static lg:translate-x-0 no-print">
+        <aside id="wedplan-sidebar" class="fixed inset-y-0 left-0 z-50 flex w-72 shrink-0 -translate-x-full flex-col bg-[#43141F] text-[#FAF7F2] transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 no-print">
             <div class="flex items-center justify-between border-b border-white/10 px-5 py-5">
                 <a href="{{ route('landing') }}">
                     <x-brand-logo :light="true" />
@@ -102,7 +102,7 @@
                 </div>
 
                 <div class="flex items-center gap-3">
-                    <span class="hidden rounded-full border border-[#E5D1B3] bg-[#FAF7F2] px-3 py-1 text-xs font-semibold text-[#5C1E2B] sm:inline-flex items-center gap-1.5">
+                    <span class="hidden whitespace-nowrap rounded-full border border-[#E5D1B3] bg-[#FAF7F2] px-3 py-1 text-xs font-semibold text-[#5C1E2B] sm:inline-flex items-center gap-1.5">
                         <i data-lucide="shield" class="h-3.5 w-3.5 text-[#C98A8B]"></i>
                         {{ $user->role?->nama_role }}
                     </span>

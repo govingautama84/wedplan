@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
+use App\Models\Klien;
 use App\Models\Role;
 use App\Models\Tenant;
 use App\Models\User;
@@ -96,6 +97,11 @@ class AuthController extends Controller
                 'password' => Hash::make($data['password']),
                 'is_active' => true,
             ]);
+
+            Klien::withoutGlobalScopes()
+                ->where('email', $user->email)
+                ->whereNull('user_id')
+                ->update(['user_id' => $user->id]);
 
             AuditLog::record('REGISTER_KLIEN', 'users', $user->id, null, ['email' => $user->email], null);
 

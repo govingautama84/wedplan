@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Wo;
 use App\Http\Controllers\Controller;
 use App\Models\Acara;
 use App\Models\Anggaran;
+use App\Models\AuditLog;
 use App\Models\KategoriPengeluaran;
 use App\Models\Pengeluaran;
 use App\Models\Vendor;
@@ -125,7 +126,10 @@ class AnggaranController extends Controller
 
     public function destroyPengeluaran(Pengeluaran $pengeluaran)
     {
+        $id = $pengeluaran->id;
+        $jumlah = $pengeluaran->jumlah;
         $pengeluaran->delete();
+        AuditLog::record('DELETE_PENGELUARAN', 'pengeluaran', $id, ['jumlah' => $jumlah]);
 
         return back()->with('success', 'Data pengeluaran berhasil dihapus.');
     }

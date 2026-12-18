@@ -48,27 +48,6 @@
                                 </form>
                             </td>
                         </tr>
-
-                        <div id="modal-edit-pegawai-{{ $p->id }}" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 p-4">
-                            <div class="wedplan-card w-full max-w-md p-6">
-                                <h3 class="font-display text-2xl font-bold text-[#43141F]">Edit Pegawai</h3>
-                                <form method="POST" action="{{ route('wo.pegawai.update', $p) }}" class="mt-4 space-y-3">
-                                    @csrf @method('PUT')
-                                    <input type="text" name="nama" value="{{ $p->nama }}" required class="wedplan-input" placeholder="Nama">
-                                    <input type="text" name="jabatan" value="{{ $p->jabatan }}" required class="wedplan-input" placeholder="Jabatan">
-                                    <input type="email" name="email" value="{{ $p->email }}" required class="wedplan-input" placeholder="Email">
-                                    <input type="text" name="no_telepon" value="{{ $p->no_telepon }}" required class="wedplan-input" placeholder="No. Telepon">
-                                    <select name="status_aktif" class="wedplan-input">
-                                        <option value="1" @selected($p->status_aktif)>Aktif</option>
-                                        <option value="0" @selected(! $p->status_aktif)>Nonaktif</option>
-                                    </select>
-                                    <div class="flex justify-end gap-2 pt-2">
-                                        <button type="button" onclick="closeModal('modal-edit-pegawai-{{ $p->id }}')" class="wedplan-btn-secondary">Batal</button>
-                                        <button type="submit" class="wedplan-btn-primary">Simpan</button>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
                     @empty
                         <tr><td colspan="5" class="py-6 text-center text-[#766963]">Belum ada pegawai terdaftar.</td></tr>
                     @endforelse
@@ -77,6 +56,29 @@
         </div>
         <div class="mt-4">{{ $pegawai->links() }}</div>
     </div>
+
+    @foreach($pegawai as $p)
+        <div id="modal-edit-pegawai-{{ $p->id }}" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 p-4">
+            <div class="wedplan-card w-full max-w-md p-6">
+                <h3 class="font-display text-2xl font-bold text-[#43141F]">Edit Pegawai</h3>
+                <form method="POST" action="{{ route('wo.pegawai.update', $p) }}" class="mt-4 space-y-3">
+                    @csrf @method('PUT')
+                    <input type="text" name="nama" value="{{ $p->nama }}" required class="wedplan-input" placeholder="Nama">
+                    <input type="text" name="jabatan" value="{{ $p->jabatan }}" required class="wedplan-input" placeholder="Jabatan">
+                    <input type="email" name="email" value="{{ $p->email }}" required class="wedplan-input" placeholder="Email">
+                    <input type="text" name="no_telepon" value="{{ $p->no_telepon }}" required class="wedplan-input" placeholder="No. Telepon">
+                    <select name="status_aktif" class="wedplan-input">
+                        <option value="1" @selected($p->status_aktif)>Aktif</option>
+                        <option value="0" @selected(! $p->status_aktif)>Nonaktif</option>
+                    </select>
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button type="button" onclick="closeModal('modal-edit-pegawai-{{ $p->id }}')" class="wedplan-btn-secondary">Batal</button>
+                        <button type="submit" class="wedplan-btn-primary">Simpan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    @endforeach
 
     <div id="modal-add-pegawai" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 p-4">
         <div class="wedplan-card w-full max-w-md p-6">

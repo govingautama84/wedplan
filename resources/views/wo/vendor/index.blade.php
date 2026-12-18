@@ -76,32 +76,6 @@
                                 </form>
                             </td>
                         </tr>
-
-                        <div id="modal-edit-vendor-{{ $v->id }}" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 p-4">
-                            <div class="wedplan-card w-full max-w-md p-6">
-                                <h3 class="font-display text-2xl font-bold text-[#43141F]">Edit Vendor</h3>
-                                <form method="POST" action="{{ route('wo.vendor.update', $v) }}" class="mt-4 space-y-3">
-                                    @csrf @method('PUT')
-                                    <select name="kategori_vendor_id" required class="wedplan-input">
-                                        @foreach($kategori as $kat)
-                                            <option value="{{ $kat->id }}" @selected($v->kategori_vendor_id == $kat->id)>{{ $kat->nama_kategori }}</option>
-                                        @endforeach
-                                    </select>
-                                    <input type="text" name="nama_vendor" value="{{ $v->nama_vendor }}" required class="wedplan-input">
-                                    <input type="text" name="kontak" value="{{ $v->kontak }}" required class="wedplan-input">
-                                    <input type="number" name="tarif" value="{{ (int) $v->tarif }}" required class="wedplan-input">
-                                    <textarea name="alamat" rows="2" class="wedplan-input">{{ $v->alamat }}</textarea>
-                                    <select name="status_kerjasama" class="wedplan-input">
-                                        <option value="aktif" @selected($v->status_kerjasama === 'aktif')>Aktif</option>
-                                        <option value="nonaktif" @selected($v->status_kerjasama === 'nonaktif')>Nonaktif</option>
-                                    </select>
-                                    <div class="flex justify-end gap-2 pt-2">
-                                        <button type="button" onclick="closeModal('modal-edit-vendor-{{ $v->id }}')" class="wedplan-btn-secondary">Batal</button>
-                                        <button type="submit" class="wedplan-btn-primary">Simpan</button>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
                     @empty
                         <tr><td colspan="6" class="py-6 text-center text-[#766963]">Belum ada mitra vendor.</td></tr>
                     @endforelse
@@ -110,6 +84,34 @@
         </div>
         <div class="mt-4">{{ $vendors->links() }}</div>
     </div>
+
+    @foreach($vendors as $v)
+        <div id="modal-edit-vendor-{{ $v->id }}" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 p-4">
+            <div class="wedplan-card w-full max-w-md p-6">
+                <h3 class="font-display text-2xl font-bold text-[#43141F]">Edit Vendor</h3>
+                <form method="POST" action="{{ route('wo.vendor.update', $v) }}" class="mt-4 space-y-3">
+                    @csrf @method('PUT')
+                    <select name="kategori_vendor_id" required class="wedplan-input">
+                        @foreach($kategori as $kat)
+                            <option value="{{ $kat->id }}" @selected($v->kategori_vendor_id == $kat->id)>{{ $kat->nama_kategori }}</option>
+                        @endforeach
+                    </select>
+                    <input type="text" name="nama_vendor" value="{{ $v->nama_vendor }}" required class="wedplan-input">
+                    <input type="text" name="kontak" value="{{ $v->kontak }}" required class="wedplan-input">
+                    <input type="number" name="tarif" value="{{ (int) $v->tarif }}" required class="wedplan-input">
+                    <textarea name="alamat" rows="2" class="wedplan-input">{{ $v->alamat }}</textarea>
+                    <select name="status_kerjasama" class="wedplan-input">
+                        <option value="aktif" @selected($v->status_kerjasama === 'aktif')>Aktif</option>
+                        <option value="nonaktif" @selected($v->status_kerjasama === 'nonaktif')>Nonaktif</option>
+                    </select>
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button type="button" onclick="closeModal('modal-edit-vendor-{{ $v->id }}')" class="wedplan-btn-secondary">Batal</button>
+                        <button type="submit" class="wedplan-btn-primary">Simpan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    @endforeach
 
     <div id="modal-add-vendor" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 p-4">
         <div class="wedplan-card w-full max-w-md p-6">

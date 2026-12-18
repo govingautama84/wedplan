@@ -13,10 +13,10 @@
             ['label' => 'Total Pengguna', 'val' => $stats['total_users'], 'icon' => 'users', 'bg' => 'bg-[#E9EEF7] text-[#284B80]'],
             ['label' => 'Total Pemesanan', 'val' => $stats['total_pemesanan'], 'icon' => 'calendar-heart', 'bg' => 'bg-[#F4E6E6] text-[#5C1E2B]'],
         ] as $card)
-            <div class="wedplan-card p-5">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold text-[#766963]">{{ $card['label'] }}</span>
-                    <div class="flex h-9 w-9 items-center justify-center rounded-xl {{ $card['bg'] }}">
+            <div class="wedplan-card min-w-0 p-5">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-semibold leading-tight text-[#766963]">{{ $card['label'] }}</span>
+                    <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl {{ $card['bg'] }}">
                         <i data-lucide="{{ $card['icon'] }}" class="h-4 w-4"></i>
                     </div>
                 </div>
@@ -26,19 +26,19 @@
     </div>
 
     <div class="mt-6 grid gap-6 lg:grid-cols-12">
-        <div class="wedplan-card p-6 lg:col-span-7">
+        <div class="wedplan-card min-w-0 p-6 lg:col-span-7">
             <div class="flex items-center justify-between">
                 <div>
                     <h2 class="font-display text-2xl font-bold text-[#43141F]">Pertumbuhan Tenant WO</h2>
                     <p class="text-xs text-[#766963]">Jumlah pendaftaran perusahaan Wedding Organizer per bulan</p>
                 </div>
             </div>
-            <div class="mt-4 h-64">
+            <div class="relative mt-4 h-64 w-full max-w-full overflow-hidden">
                 <canvas id="tenantGrowthChart"></canvas>
             </div>
         </div>
 
-        <div class="wedplan-card p-6 lg:col-span-5">
+        <div class="wedplan-card min-w-0 p-6 lg:col-span-5">
             <div class="flex items-center justify-between">
                 <h2 class="font-display text-2xl font-bold text-[#43141F]">Aktivitas Terbaru</h2>
                 <a href="{{ route('superadmin.audit.index') }}" class="text-xs font-semibold text-[#5C1E2B] hover:underline">Lihat semua</a>

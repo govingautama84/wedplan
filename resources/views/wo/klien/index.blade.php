@@ -51,28 +51,6 @@
                                 </form>
                             </td>
                         </tr>
-
-                        <div id="modal-edit-klien-{{ $k->id }}" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 p-4">
-                            <div class="wedplan-card w-full max-w-md p-6">
-                                <h3 class="font-display text-2xl font-bold text-[#43141F]">Edit Klien</h3>
-                                <form method="POST" action="{{ route('wo.klien.update', $k) }}" class="mt-4 space-y-3">
-                                    @csrf @method('PUT')
-                                    <input type="text" name="nama" value="{{ $k->nama }}" required class="wedplan-input">
-                                    <input type="email" name="email" value="{{ $k->email }}" required class="wedplan-input">
-                                    <input type="text" name="no_telepon" value="{{ $k->no_telepon }}" required class="wedplan-input">
-                                    <textarea name="alamat" rows="2" class="wedplan-input">{{ $k->alamat }}</textarea>
-                                    <textarea name="catatan" rows="2" class="wedplan-input" placeholder="Catatan">{{ $k->catatan }}</textarea>
-                                    <select name="is_active" class="wedplan-input">
-                                        <option value="1" @selected($k->is_active)>Aktif</option>
-                                        <option value="0" @selected(! $k->is_active)>Nonaktif</option>
-                                    </select>
-                                    <div class="flex justify-end gap-2 pt-2">
-                                        <button type="button" onclick="closeModal('modal-edit-klien-{{ $k->id }}')" class="wedplan-btn-secondary">Batal</button>
-                                        <button type="submit" class="wedplan-btn-primary">Simpan</button>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
                     @empty
                         <tr><td colspan="6" class="py-6 text-center text-[#766963]">Belum ada klien terdaftar.</td></tr>
                     @endforelse
@@ -81,6 +59,30 @@
         </div>
         <div class="mt-4">{{ $klien->links() }}</div>
     </div>
+
+    @foreach($klien as $k)
+        <div id="modal-edit-klien-{{ $k->id }}" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 p-4">
+            <div class="wedplan-card w-full max-w-md p-6">
+                <h3 class="font-display text-2xl font-bold text-[#43141F]">Edit Klien</h3>
+                <form method="POST" action="{{ route('wo.klien.update', $k) }}" class="mt-4 space-y-3">
+                    @csrf @method('PUT')
+                    <input type="text" name="nama" value="{{ $k->nama }}" required class="wedplan-input">
+                    <input type="email" name="email" value="{{ $k->email }}" required class="wedplan-input">
+                    <input type="text" name="no_telepon" value="{{ $k->no_telepon }}" required class="wedplan-input">
+                    <textarea name="alamat" rows="2" class="wedplan-input">{{ $k->alamat }}</textarea>
+                    <textarea name="catatan" rows="2" class="wedplan-input" placeholder="Catatan">{{ $k->catatan }}</textarea>
+                    <select name="is_active" class="wedplan-input">
+                        <option value="1" @selected($k->is_active)>Aktif</option>
+                        <option value="0" @selected(! $k->is_active)>Nonaktif</option>
+                    </select>
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button type="button" onclick="closeModal('modal-edit-klien-{{ $k->id }}')" class="wedplan-btn-secondary">Batal</button>
+                        <button type="submit" class="wedplan-btn-primary">Simpan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    @endforeach
 
     <div id="modal-add-klien" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 p-4">
         <div class="wedplan-card w-full max-w-md p-6">

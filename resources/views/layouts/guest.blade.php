@@ -32,8 +32,8 @@
                         <span>Dashboard</span>
                     </a>
                 @else
-                    <a href="{{ route('login') }}" class="wedplan-btn-secondary">Masuk</a>
-                    <a href="{{ route('register') }}" class="wedplan-btn-primary hidden sm:inline-flex">Daftar Klien</a>
+                    <a href="{{ route('login') }}" class="wedplan-btn-secondary whitespace-nowrap">Masuk</a>
+                    <a href="{{ route('register') }}" class="wedplan-btn-primary hidden whitespace-nowrap sm:inline-flex">Daftar Klien</a>
                 @endauth
             </div>
         </div>

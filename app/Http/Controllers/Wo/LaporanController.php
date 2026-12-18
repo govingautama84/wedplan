@@ -79,6 +79,12 @@ class LaporanController extends Controller
 
             case 'pendapatan':
                 $q = DB::table('vw_rekap_pendapatan_tenant')->where('tenant_id', $tenantId);
+                if ($startDate) {
+                    $q->where('periode_bulan', '>=', substr($startDate, 0, 7));
+                }
+                if ($endDate) {
+                    $q->where('periode_bulan', '<=', substr($endDate, 0, 7));
+                }
                 $rows = $q->orderByDesc('periode_bulan')->get();
                 $totalNominal = (float) $rows->sum('total_pendapatan');
                 break;

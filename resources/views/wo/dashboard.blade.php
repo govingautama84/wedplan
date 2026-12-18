@@ -40,20 +40,20 @@
     </div>
 
     <div class="mt-6 grid gap-6 lg:grid-cols-12">
-        <div class="wedplan-card p-6 lg:col-span-7">
-            <div class="flex items-center justify-between">
-                <div>
+        <div class="wedplan-card min-w-0 p-6 lg:col-span-7">
+            <div class="flex items-center justify-between gap-2">
+                <div class="min-w-0">
                     <h2 class="font-display text-2xl font-bold text-[#43141F]">Grafik Pendapatan vs Pengeluaran</h2>
                     <p class="text-xs text-[#766963]">Data agregasi dari database view tenant aktif</p>
                 </div>
-                <a href="{{ route('wo.laporan.index') }}" class="text-xs font-semibold text-[#5C1E2B] hover:underline">Buka Laporan &rarr;</a>
+                <a href="{{ route('wo.laporan.index') }}" class="shrink-0 whitespace-nowrap text-xs font-semibold text-[#5C1E2B] hover:underline">Buka Laporan &rarr;</a>
             </div>
-            <div class="mt-4 h-72">
+            <div class="relative mt-4 h-72 w-full max-w-full overflow-hidden">
                 <canvas id="woFinanceChart"></canvas>
             </div>
         </div>
 
-        <div class="wedplan-card p-6 lg:col-span-5">
+        <div class="wedplan-card min-w-0 p-6 lg:col-span-5">
             <div class="flex items-center justify-between">
                 <h2 class="font-display text-2xl font-bold text-[#43141F]">Jadwal Acara Terdekat</h2>
                 <a href="{{ route('wo.acara.index') }}" class="text-xs font-semibold text-[#5C1E2B] hover:underline">Kelola</a>

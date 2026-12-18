@@ -46,16 +46,18 @@
                             </td>
                             <td class="py-3.5 pr-4"><x-status-badge :status="$t->status_verifikasi" /></td>
                             <td class="py-3.5 pr-4"><x-status-badge :status="$t->is_active ? 'aktif' : 'nonaktif'" /></td>
-                            <td class="py-3.5 text-right space-x-2">
-                                <a href="{{ route('superadmin.tenants.show', $t) }}" class="wedplan-btn-secondary px-3 py-1.5 text-xs">Detail</a>
-                                @if($t->status_verifikasi === 'approved')
-                                    <form method="POST" action="{{ route('superadmin.tenants.toggle', $t) }}" class="inline">
-                                        @csrf
-                                        <button type="submit" class="wedplan-btn-primary px-3 py-1.5 text-xs">
-                                            {{ $t->is_active ? 'Nonaktifkan' : 'Aktifkan' }}
-                                        </button>
-                                    </form>
-                                @endif
+                            <td class="py-3.5 text-right whitespace-nowrap">
+                                <div class="inline-flex items-center justify-end gap-2">
+                                    <a href="{{ route('superadmin.tenants.show', $t) }}" class="wedplan-btn-secondary px-3 py-1.5 text-xs">Detail</a>
+                                    @if($t->status_verifikasi === 'approved')
+                                        <form method="POST" action="{{ route('superadmin.tenants.toggle', $t) }}" class="inline">
+                                            @csrf
+                                            <button type="submit" class="wedplan-btn-primary px-3 py-1.5 text-xs">
+                                                {{ $t->is_active ? 'Nonaktifkan' : 'Aktifkan' }}
+                                            </button>
+                                        </form>
+                                    @endif
+                                </div>
                             </td>
                         </tr>
                     @empty

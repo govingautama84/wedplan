@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Wo;
 use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
 use App\Models\Klien;
+use App\Models\User;
 use App\Support\TenantContext;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -49,7 +50,14 @@ class KlienController extends Controller
             'catatan' => ['nullable', 'string', 'max:1000'],
         ]);
 
-        $klien = Klien::create($data + ['is_active' => true]);
+        $linkedUserId = User::where('email', $data['email'])
+            ->whereHas('role', fn ($q) => $q->where('kode', 'klien'))
+            ->value('id');
+
+        $klien = Klien::create($data + [
+            'user_id' => $linkedUserId,
+            'is_active' => true,
+        ]);
         AuditLog::record('CREATE_KLIEN', 'klien', $klien->id, null, ['nama' => $klien->nama]);
 
         return back()->with('success', 'Data klien berhasil ditambahkan.');

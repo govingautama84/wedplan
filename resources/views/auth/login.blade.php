@@ -11,13 +11,13 @@
             <form method="POST" action="{{ route('login.submit') }}" class="mt-6 space-y-4">
                 @csrf
                 <div>
-                    <label class="mb-1.5 block text-xs font-semibold text-[#43141F]">Alamat Email</label>
+                    <label for="login-email" class="mb-1.5 block text-xs font-semibold text-[#43141F]">Alamat Email</label>
                     <input id="login-email" type="email" name="email" value="{{ old('email') }}" required autofocus class="wedplan-input" placeholder="nama@email.com">
                 </div>
 
                 <div>
                     <div class="mb-1.5 flex items-center justify-between">
-                        <label class="text-xs font-semibold text-[#43141F]">Kata Sandi</label>
+                        <label for="login-password" class="text-xs font-semibold text-[#43141F]">Kata Sandi</label>
                         <a href="{{ route('password.request') }}" class="text-xs font-medium text-[#5C1E2B] hover:underline">Lupa kata sandi?</a>
                     </div>
                     <input id="login-password" type="password" name="password" required class="wedplan-input" placeholder="••••••••">
