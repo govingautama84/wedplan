@@ -66,11 +66,13 @@ Selama proses audit menyeluruh, ditemukan dan diperbaiki beberapa hal berikut ta
 ### E. UI/UX & RESPONSIVITAS
 | Item Pemeriksaan | Status | Catatan Bukti |
 |---|---|---|
-| Desktop (`1280×800`): Landing, Login, Super Admin, Admin WO, Pegawai, Klien | **PASS** | Terverifikasi langsung di browser (`200 OK`, sticky sidebar, Chart.js, tabel rapi) |
-| Smartphone (`375×812`): Landing, Login, Dashboard WO, Klien + Modal Tambah/Edit | **PASS** | Terverifikasi langsung di browser (`0` overflow horizontal, sidebar mobile & modal berfungsi) |
-| Pemeriksaan Visual Browser Interaktif untuk Halaman Sub-CRUD Lain (`wo/paket`, `wo/vendor`, `wo/acara`, `wo/pembayaran`, `wo/anggaran`, `wo/laporan`) | **NOT TESTED (Visual Browser)** | Seluruh rute tersebut **PASS** pada pengujian HTTP `200 OK` dan CRUD PHPUnit; hanya interaksi klik visual di browser yang difokuskan pada halaman utama & `/wo/klien` |
+| Desktop (`1280×800`): Landing, Login, Super Admin (`/superadmin/dashboard`, `/superadmin/tenants`), Admin WO (`/wo/dashboard`), Pegawai (`/pegawai/*`), Klien (`/klien/*`) | **PASS** | Terverifikasi langsung di browser (`200 OK`, sticky sidebar, Chart.js, tabel & tombol sejajar, `0` console error) |
+| Smartphone (`375×812`): Landing, Login, `/wo/dashboard`, `/wo/klien` (Sidebar mobile + Modal Tambah & Edit) | **PASS** | Terverifikasi langsung di browser (`0` overflow horizontal, sidebar mobile & modal berfungsi, `0` console error) |
+| Kelengkapan ID Modal Blade (`openModal`/`closeModal` vs DOM `id`) & build Vite | **PASS** | Audit seluruh file `.blade.php`: `MODAL_ID_MISMATCHES=0`; `npm run build` sukses (`app-B2orIYyM.css`) |
+| Pemeriksaan Klik Interaktif Browser pada Sub-Halaman (`/wo/paket`, `/wo/vendor`, `/wo/pemesanan`, `/wo/acara`, `/wo/pembayaran`, `/wo/anggaran`, `/wo/laporan`, `/wo/profil`, `/wo/audit`, mobile `/klien/pemesanan/1`) | **NOT TESTED** | Subagent browser (`flash`) terkena batas kuota (`429 RESOURCE_EXHAUSTED`); seluruh rute & CRUD halaman tersebut **PASS** pada pengujian HTTP `200 OK` & PHPUnit |
 
-### F. DOKUMENTASI
+### F. SKRIP LAUNCHER & DOKUMENTASI
 | Item Pemeriksaan | Status | Lokasi File |
 |---|---|---|
+| Skrip `start-wedplan.bat` (cek MySQL 3306, cek port 8000, jalankan `artisan serve`) | **PASS** | `start-wedplan.bat` (jalur `mysqld.exe` & `php.exe` terverifikasi ada, port 3306/8000 aktif, `/` & `/login` `200 OK`) |
 | Folder `documentation/` lengkap (ERD, Schema, Data Dictionary, SP, Function, Trigger, View, Hak Akses, Pengujian, Panduan Instalasi, Laporan Audit) | **PASS** | `documentation/01-*.md` s.d. `documentation/07-*.md` |

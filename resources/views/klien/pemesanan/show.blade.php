@@ -15,14 +15,14 @@
     </div>
 
     <div class="grid gap-6 lg:grid-cols-12">
-        <div class="space-y-6 lg:col-span-7">
+        <div class="space-y-6 min-w-0 lg:col-span-7">
             <div class="wedplan-card p-6">
                 <div class="flex items-center justify-between">
                     <h2 class="font-display text-2xl font-bold text-[#43141F]">Ringkasan Tagihan</h2>
                     <x-status-badge :status="$pemesanan->status_pemesanan" />
                 </div>
 
-                <div class="mt-4 grid grid-cols-3 gap-3 text-center text-xs">
+                <div class="mt-4 grid grid-cols-1 gap-3 text-center text-xs sm:grid-cols-3">
                     <div class="rounded-xl bg-[#FAF7F2] p-3"><div class="text-[#766963]">Total Tagihan</div><div class="mt-1 text-base font-bold text-[#43141F]">Rp {{ number_format((float) $summary->total_biaya, 0, ',', '.') }}</div></div>
                     <div class="rounded-xl bg-[#E5F2EA] p-3"><div class="text-[#1E633D]">Terverifikasi</div><div class="mt-1 text-base font-bold text-[#1E633D]">Rp {{ number_format((float) $summary->total_bayar, 0, ',', '.') }}</div></div>
                     <div class="rounded-xl bg-[#F7EBEE] p-3"><div class="text-[#5C1E2B]">Sisa Tagihan</div><div class="mt-1 text-base font-bold text-[#5C1E2B]">Rp {{ number_format((float) $summary->sisa_tagihan, 0, ',', '.') }}</div></div>

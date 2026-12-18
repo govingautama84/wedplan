@@ -21,7 +21,7 @@
     </div>
 
     <div class="grid gap-6 lg:grid-cols-12 mb-6">
-        <div class="wedplan-card p-6 lg:col-span-7">
+        <div class="wedplan-card min-w-0 p-6 lg:col-span-7">
             <div class="flex items-center justify-between">
                 <h2 class="font-display text-2xl font-bold text-[#43141F]">Anggaran Per Acara</h2>
                 <button type="button" onclick="openModal('modal-add-anggaran')" class="wedplan-btn-secondary text-xs">+ Atur Anggaran</button>
@@ -50,7 +50,7 @@
             </div>
         </div>
 
-        <div class="wedplan-card p-6 lg:col-span-5">
+        <div class="wedplan-card min-w-0 p-6 lg:col-span-5">
             <h2 class="font-display text-2xl font-bold text-[#43141F]">Kategori Pengeluaran</h2>
             <div class="mt-3 flex flex-wrap gap-2">
                 @foreach($kategori as $kat)

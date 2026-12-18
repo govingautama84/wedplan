@@ -10,7 +10,7 @@
     </a>
 
     <div class="mt-4 grid gap-6 lg:grid-cols-12">
-        <div class="space-y-6 lg:col-span-8">
+        <div class="space-y-6 min-w-0 lg:col-span-8">
             <div class="wedplan-card p-6">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#EFE7DC] pb-4">
                     <div>
@@ -38,32 +38,34 @@
                     <button type="button" onclick="openModal('modal-add-item')" class="wedplan-btn-secondary text-xs">+ Tambah Vendor/Item</button>
                 </div>
 
-                <table class="mt-4 w-full text-left text-sm">
-                    <thead class="border-b border-[#EAE0D2] text-xs uppercase text-[#766963]">
-                        <tr>
-                            <th class="py-2 pr-4">Item</th>
-                            <th class="py-2 pr-4">Tipe</th>
-                            <th class="py-2 pr-4">Qty</th>
-                            <th class="py-2 text-right">Subtotal</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-[#EFE7DC]">
-                        @foreach($pemesanan->details as $d)
+                <div class="mt-4 overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="border-b border-[#EAE0D2] text-xs uppercase text-[#766963]">
                             <tr>
-                                <td class="py-2.5 pr-4 font-medium">{{ $d->nama_item }}</td>
-                                <td class="py-2.5 pr-4 text-xs uppercase text-[#766963]">{{ $d->tipe_item }}</td>
-                                <td class="py-2.5 pr-4">{{ $d->qty }}</td>
-                                <td class="py-2.5 text-right font-semibold">Rp {{ number_format((float) $d->subtotal, 0, ',', '.') }}</td>
+                                <th class="py-2 pr-4">Item</th>
+                                <th class="py-2 pr-4">Tipe</th>
+                                <th class="py-2 pr-4">Qty</th>
+                                <th class="py-2 text-right">Subtotal</th>
                             </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody class="divide-y divide-[#EFE7DC]">
+                            @foreach($pemesanan->details as $d)
+                                <tr>
+                                    <td class="py-2.5 pr-4 font-medium">{{ $d->nama_item }}</td>
+                                    <td class="py-2.5 pr-4 text-xs uppercase text-[#766963]">{{ $d->tipe_item }}</td>
+                                    <td class="py-2.5 pr-4">{{ $d->qty }}</td>
+                                    <td class="py-2.5 text-right font-semibold whitespace-nowrap">Rp {{ number_format((float) $d->subtotal, 0, ',', '.') }}</td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
             </div>
 
             <!-- Pembayaran -->
             <div class="wedplan-card p-6">
                 <h3 class="font-display text-2xl font-bold text-[#43141F]">Riwayat Pembayaran</h3>
-                <div class="mt-3 grid grid-cols-3 gap-3 text-center text-xs">
+                <div class="mt-3 grid grid-cols-1 gap-3 text-center text-xs sm:grid-cols-3">
                     <div class="rounded-xl bg-[#FAF7F2] p-3"><div class="text-[#766963]">Total Biaya</div><div class="mt-1 text-base font-bold text-[#43141F]">Rp {{ number_format((float) $summary->total_biaya, 0, ',', '.') }}</div></div>
                     <div class="rounded-xl bg-[#E5F2EA] p-3"><div class="text-[#1E633D]">Terverifikasi</div><div class="mt-1 text-base font-bold text-[#1E633D]">Rp {{ number_format((float) $summary->total_bayar, 0, ',', '.') }}</div></div>
                     <div class="rounded-xl bg-[#F7EBEE] p-3"><div class="text-[#5C1E2B]">Sisa Tagihan</div><div class="mt-1 text-base font-bold text-[#5C1E2B]">Rp {{ number_format((float) $summary->sisa_tagihan, 0, ',', '.') }}</div></div>
