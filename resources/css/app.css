@@ -1,0 +1,105 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+
+    --color-ivory: #FAF7F2;
+    --color-ivory-dark: #F2ECE1;
+    --color-beige: #EFE7DC;
+    --color-champagne: #E5D1B3;
+    --color-champagne-deep: #C9A97C;
+    --color-rose-dusty: #C98A8B;
+    --color-rose-soft: #F4E6E6;
+    --color-burgundy: #5C1E2B;
+    --color-burgundy-dark: #43141F;
+    --color-burgundy-soft: #F7EBEE;
+    --color-charcoal: #2B2422;
+    --color-muted: #766963;
+}
+
+@layer base {
+    body {
+        background-color: var(--color-ivory);
+        color: var(--color-charcoal);
+        font-family: var(--font-sans);
+    }
+
+    h1, h2, .font-display {
+        font-family: var(--font-serif);
+    }
+}
+
+.wedplan-card {
+    background-color: #ffffff;
+    border: 1px solid #EAE0D2;
+    border-radius: 1rem;
+    box-shadow: 0 4px 20px -6px rgba(67, 20, 31, 0.05);
+}
+
+.wedplan-input {
+    width: 100%;
+    border-radius: 0.75rem;
+    border: 1px solid #DDD0BE;
+    background-color: #FFFFFF;
+    padding: 0.625rem 0.875rem;
+    font-size: 0.875rem;
+    color: #2B2422;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.wedplan-input:focus {
+    outline: none;
+    border-color: #5C1E2B;
+    box-shadow: 0 0 0 3px rgba(92, 30, 43, 0.1);
+}
+
+.wedplan-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.75rem;
+    background-color: #5C1E2B;
+    color: #FAF7F2;
+    padding: 0.625rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.wedplan-btn-primary:hover {
+    background-color: #43141F;
+}
+
+.wedplan-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.75rem;
+    border: 1px solid #D9C5AA;
+    background-color: #FAF7F2;
+    color: #5C1E2B;
+    padding: 0.625rem 1.125rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: background-color 0.15s ease;
+}
+
+.wedplan-btn-secondary:hover {
+    background-color: #EFE7DC;
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    body {
+        background: #ffffff !important;
+    }
+}
